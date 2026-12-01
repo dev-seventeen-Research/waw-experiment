@@ -1,0 +1,15 @@
+{
+  "name": "waw-experiment",
+  "version": "1.0.0",
+  "description": "A TypeScript project for WAW experiment",
+  "main": "index.ts",
+  "scripts": {
+    "start": "ts-node index.ts",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0",
+    "@types/node": "^20.0.0"
+  }
+}

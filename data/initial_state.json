@@ -1,0 +1,27 @@
+[
+  {
+    "subject": "ex:room1",
+    "predicate": "ex:locatedIn",
+    "object": "ex:areaA"
+  },
+  {
+    "subject": "ex:areaA",
+    "predicate": "ex:hasPowerSource",
+    "object": "ex:gridMain"
+  },
+  {
+    "subject": "ex:room1",
+    "predicate": "ex:hasTemperature",
+    "object": "ex:20"
+  },
+  {
+    "subject": "ex:room1",
+    "predicate": "ex:hasHeater",
+    "object": "ex:off"
+  },
+  {
+    "subject": "ex:gridMain",
+    "predicate": "ex:status",
+    "object": "ex:active"
+  }
+]

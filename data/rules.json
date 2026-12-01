@@ -1,0 +1,50 @@
+[
+  {
+    "version": "0.1",
+    "id": "enable-heater-complex-condition",
+    "trigger": {
+      "eventType": "ex:TemperatureObserved"
+    },
+    "match": {
+      "triples": [
+        {
+          "subject": "ex:room1",
+          "predicate": "ex:hasTemperature",
+          "object": "ex:20"
+        },
+        {
+          "subject": "ex:room1",
+          "predicate": "ex:locatedIn",
+          "object": "ex:areaA"
+        },
+        {
+          "subject": "ex:areaA",
+          "predicate": "ex:hasPowerSource",
+          "object": "ex:gridMain"
+        },
+        {
+          "subject": "ex:gridMain",
+          "predicate": "ex:status",
+          "object": "ex:active"
+        }
+      ]
+    },
+    "action": {
+      "add": [
+        {
+          "subject": "ex:room1",
+          "predicate": "ex:hasHeater",
+          "object": "ex:on"
+        }
+      ],
+      "remove": [
+        {
+          "subject": "ex:room1",
+          "predicate": "ex:hasHeater",
+          "object": "ex:off"
+        }
+      ]
+    }
+  }
+]
+
