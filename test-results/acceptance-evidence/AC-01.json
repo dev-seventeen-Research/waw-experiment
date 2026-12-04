@@ -1,0 +1,206 @@
+{
+  "formatVersion": 1,
+  "acceptanceId": "AC-01",
+  "status": "passed",
+  "cases": [
+    {
+      "scenario": "temperature below threshold with successful heater operation",
+      "input": {
+        "event": {
+          "id": "evt-acceptance-001",
+          "type": "ex:TemperatureObserved",
+          "coreEntity": "ex:room1",
+          "payload": {},
+          "sequence": 1
+        },
+        "rules": [
+          {
+            "id": "successful-transition",
+            "version": "1",
+            "trigger": {
+              "eventType": "ex:TemperatureObserved"
+            },
+            "match": {
+              "triples": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasTemperature",
+                  "object": "?temperature"
+                }
+              ]
+            },
+            "action": {
+              "add": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:On"
+                }
+              ],
+              "remove": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:Off"
+                }
+              ]
+            },
+            "when": {
+              "lt": [
+                "?temperature",
+                18
+              ]
+            },
+            "operations": [
+              {
+                "op": "heater.set",
+                "args": {
+                  "value": "ex:On"
+                }
+              }
+            ]
+          }
+        ],
+        "initialState": [
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasTemperature",
+            "object": "\"17.999\"^^xsd:decimal"
+          },
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasHeater",
+            "object": "ex:Off"
+          },
+          {
+            "subject": "ex:areaA",
+            "predicate": "ex:hasPowerSource",
+            "object": "ex:gridMain"
+          },
+          {
+            "subject": "ex:gridMain",
+            "predicate": "ex:status",
+            "object": "ex:active"
+          }
+        ],
+        "initialOntology": [],
+        "allowedOperations": [
+          "heater.set"
+        ]
+      },
+      "conditions": {
+        "substrateSimulator": {
+          "success": true,
+          "returnsOperationValue": true
+        },
+        "expectedValidation": true,
+        "expectedCommit": true
+      },
+      "output": {
+        "overallStatus": "success",
+        "eventResults": [
+          {
+            "eventId": "evt-acceptance-001",
+            "decision": "dispatch",
+            "delta": {
+              "additions": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:On"
+                }
+              ],
+              "removals": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:Off"
+                }
+              ]
+            },
+            "gateResults": {
+              "interpretation": "interpreted",
+              "realization": "success",
+              "validation": true
+            },
+            "substrateResults": [
+              {
+                "success": true,
+                "value": "ex:On"
+              }
+            ]
+          }
+        ],
+        "stateBefore": [
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasTemperature",
+            "object": "\"17.999\"^^xsd:decimal"
+          },
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasHeater",
+            "object": "ex:Off"
+          },
+          {
+            "subject": "ex:areaA",
+            "predicate": "ex:hasPowerSource",
+            "object": "ex:gridMain"
+          },
+          {
+            "subject": "ex:gridMain",
+            "predicate": "ex:status",
+            "object": "ex:active"
+          }
+        ],
+        "stateAfter": [
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasTemperature",
+            "object": "\"17.999\"^^xsd:decimal"
+          },
+          {
+            "subject": "ex:areaA",
+            "predicate": "ex:hasPowerSource",
+            "object": "ex:gridMain"
+          },
+          {
+            "subject": "ex:gridMain",
+            "predicate": "ex:status",
+            "object": "ex:active"
+          },
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasHeater",
+            "object": "ex:On"
+          }
+        ],
+        "appliedRules": [
+          {
+            "ruleId": "successful-transition",
+            "version": "1",
+            "bindings": {
+              "?temperature": "\"17.999\"^^xsd:decimal"
+            }
+          }
+        ],
+        "gateResults": {
+          "interpretation": "interpreted",
+          "realization": "success",
+          "validation": true
+        }
+      },
+      "assertions": [
+        "dispatch and overall success",
+        "exact heater off-to-on delta",
+        "substrate result and validation result present",
+        "applied rule and temperature binding present",
+        "state committed and ontology unchanged"
+      ]
+    }
+  ],
+  "runMetadata": {
+    "generatedAt": "2026-12-04T05:34:03.162Z",
+    "nodeVersion": "v22.23.4"
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "formatVersion": 1,
+  "acceptanceId": "AC-10",
+  "status": "passed",
+  "cases": [
+    {
+      "scenario": "repeat same event, rule, state, and deterministic substrate result",
+      "input": {
+        "event": {
+          "id": "evt-acceptance-001",
+          "type": "ex:TemperatureObserved",
+          "coreEntity": "ex:room1",
+          "payload": {},
+          "sequence": 1
+        },
+        "rules": [
+          {
+            "id": "deterministic-transition",
+            "version": "1",
+            "trigger": {
+              "eventType": "ex:TemperatureObserved"
+            },
+            "match": {
+              "triples": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasTemperature",
+                  "object": "\"17.999\"^^xsd:decimal"
+                }
+              ]
+            },
+            "action": {
+              "add": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:On"
+                }
+              ],
+              "remove": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:Off"
+                }
+              ]
+            },
+            "operations": [
+              {
+                "op": "heater.set",
+                "args": {
+                  "value": "ex:On"
+                }
+              }
+            ]
+          }
+        ],
+        "initialState": [
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasTemperature",
+            "object": "\"17.999\"^^xsd:decimal"
+          },
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasHeater",
+            "object": "ex:Off"
+          },
+          {
+            "subject": "ex:areaA",
+            "predicate": "ex:hasPowerSource",
+            "object": "ex:gridMain"
+          },
+          {
+            "subject": "ex:gridMain",
+            "predicate": "ex:status",
+            "object": "ex:active"
+          }
+        ],
+        "initialOntology": [],
+        "allowedOperations": [
+          "heater.set"
+        ]
+      },
+      "conditions": {
+        "substrateSimulator": {
+          "success": true,
+          "returnsOperationValue": true
+        },
+        "comparedFields": "complete ExecutionResult",
+        "wallClockAndRandomValuesExpectedInResult": false
+      },
+      "output": {
+        "firstRun": {
+          "overallStatus": "success",
+          "eventResults": [
+            {
+              "eventId": "evt-acceptance-001",
+              "decision": "dispatch",
+              "delta": {
+                "additions": [
+                  {
+                    "subject": "ex:room1",
+                    "predicate": "ex:hasHeater",
+                    "object": "ex:On"
+                  }
+                ],
+                "removals": [
+                  {
+                    "subject": "ex:room1",
+                    "predicate": "ex:hasHeater",
+                    "object": "ex:Off"
+                  }
+                ]
+              },
+              "gateResults": {
+                "interpretation": "interpreted",
+                "realization": "success",
+                "validation": true
+              },
+              "substrateResults": [
+                {
+                  "success": true,
+                  "value": "ex:On"
+                }
+              ]
+            }
+          ],
+          "stateBefore": [
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasTemperature",
+              "object": "\"17.999\"^^xsd:decimal"
+            },
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasHeater",
+              "object": "ex:Off"
+            },
+            {
+              "subject": "ex:areaA",
+              "predicate": "ex:hasPowerSource",
+              "object": "ex:gridMain"
+            },
+            {
+              "subject": "ex:gridMain",
+              "predicate": "ex:status",
+              "object": "ex:active"
+            }
+          ],
+          "stateAfter": [
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasTemperature",
+              "object": "\"17.999\"^^xsd:decimal"
+            },
+            {
+              "subject": "ex:areaA",
+              "predicate": "ex:hasPowerSource",
+              "object": "ex:gridMain"
+            },
+            {
+              "subject": "ex:gridMain",
+              "predicate": "ex:status",
+              "object": "ex:active"
+            },
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasHeater",
+              "object": "ex:On"
+            }
+          ],
+          "appliedRules": [
+            {
+              "ruleId": "deterministic-transition",
+              "version": "1",
+              "bindings": {}
+            }
+          ],
+          "gateResults": {
+            "interpretation": "interpreted",
+            "realization": "success",
+            "validation": true
+          }
+        },
+        "secondRun": {
+          "overallStatus": "success",
+          "eventResults": [
+            {
+              "eventId": "evt-acceptance-001",
+              "decision": "dispatch",
+              "delta": {
+                "additions": [
+                  {
+                    "subject": "ex:room1",
+                    "predicate": "ex:hasHeater",
+                    "object": "ex:On"
+                  }
+                ],
+                "removals": [
+                  {
+                    "subject": "ex:room1",
+                    "predicate": "ex:hasHeater",
+                    "object": "ex:Off"
+                  }
+                ]
+              },
+              "gateResults": {
+                "interpretation": "interpreted",
+                "realization": "success",
+                "validation": true
+              },
+              "substrateResults": [
+                {
+                  "success": true,
+                  "value": "ex:On"
+                }
+              ]
+            }
+          ],
+          "stateBefore": [
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasTemperature",
+              "object": "\"17.999\"^^xsd:decimal"
+            },
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasHeater",
+              "object": "ex:Off"
+            },
+            {
+              "subject": "ex:areaA",
+              "predicate": "ex:hasPowerSource",
+              "object": "ex:gridMain"
+            },
+            {
+              "subject": "ex:gridMain",
+              "predicate": "ex:status",
+              "object": "ex:active"
+            }
+          ],
+          "stateAfter": [
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasTemperature",
+              "object": "\"17.999\"^^xsd:decimal"
+            },
+            {
+              "subject": "ex:areaA",
+              "predicate": "ex:hasPowerSource",
+              "object": "ex:gridMain"
+            },
+            {
+              "subject": "ex:gridMain",
+              "predicate": "ex:status",
+              "object": "ex:active"
+            },
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasHeater",
+              "object": "ex:On"
+            }
+          ],
+          "appliedRules": [
+            {
+              "ruleId": "deterministic-transition",
+              "version": "1",
+              "bindings": {}
+            }
+          ],
+          "gateResults": {
+            "interpretation": "interpreted",
+            "realization": "success",
+            "validation": true
+          }
+        }
+      },
+      "assertions": [
+        "complete execution results are deeply equal"
+      ]
+    }
+  ],
+  "runMetadata": {
+    "generatedAt": "2026-12-04T05:34:03.167Z",
+    "nodeVersion": "v22.23.4"
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "formatVersion": 1,
+  "acceptanceId": "AC-03",
+  "status": "passed",
+  "cases": [
+    {
+      "scenario": "invalid temperature term \"seventeen\"",
+      "input": {
+        "event": {
+          "id": "evt-acceptance-001",
+          "type": "ex:TemperatureObserved",
+          "coreEntity": "ex:room1",
+          "payload": {},
+          "sequence": 1
+        },
+        "rules": [
+          {
+            "id": "invalid-temperature-term",
+            "version": "1",
+            "trigger": {
+              "eventType": "ex:TemperatureObserved"
+            },
+            "match": {
+              "triples": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasTemperature",
+                  "object": "?temperature"
+                }
+              ]
+            },
+            "action": {
+              "add": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:On"
+                }
+              ],
+              "remove": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:Off"
+                }
+              ]
+            },
+            "when": {
+              "lt": [
+                "?temperature",
+                18
+              ]
+            },
+            "operations": [
+              {
+                "op": "heater.set",
+                "args": {
+                  "value": "ex:On"
+                }
+              }
+            ]
+          }
+        ],
+        "initialState": [
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasTemperature",
+            "object": "\"seventeen\""
+          },
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasHeater",
+            "object": "ex:Off"
+          },
+          {
+            "subject": "ex:areaA",
+            "predicate": "ex:hasPowerSource",
+            "object": "ex:gridMain"
+          },
+          {
+            "subject": "ex:gridMain",
+            "predicate": "ex:status",
+            "object": "ex:active"
+          }
+        ],
+        "initialOntology": [],
+        "allowedOperations": [
+          "heater.set"
+        ]
+      },
+      "conditions": {
+        "substrateSimulator": {
+          "mustNotBeInvoked": true
+        }
+      },
+      "output": {
+        "execution": {
+          "overallStatus": "reject",
+          "eventResults": [
+            {
+              "eventId": "evt-acceptance-001",
+              "decision": "reject",
+              "reason": "invalid_term"
+            }
+          ],
+          "stateBefore": [
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasTemperature",
+              "object": "\"seventeen\""
+            },
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasHeater",
+              "object": "ex:Off"
+            },
+            {
+              "subject": "ex:areaA",
+              "predicate": "ex:hasPowerSource",
+              "object": "ex:gridMain"
+            },
+            {
+              "subject": "ex:gridMain",
+              "predicate": "ex:status",
+              "object": "ex:active"
+            }
+          ],
+          "stateAfter": [
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasTemperature",
+              "object": "\"seventeen\""
+            },
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasHeater",
+              "object": "ex:Off"
+            },
+            {
+              "subject": "ex:areaA",
+              "predicate": "ex:hasPowerSource",
+              "object": "ex:gridMain"
+            },
+            {
+              "subject": "ex:gridMain",
+              "predicate": "ex:status",
+              "object": "ex:active"
+            }
+          ],
+          "appliedRules": []
+        },
+        "substrateInvocationCount": 0
+      },
+      "assertions": [
+        "reject with invalid_term",
+        "state unchanged",
+        "substrate not invoked"
+      ]
+    },
+    {
+      "scenario": "invalid temperature term ex:twenty",
+      "input": {
+        "event": {
+          "id": "evt-acceptance-001",
+          "type": "ex:TemperatureObserved",
+          "coreEntity": "ex:room1",
+          "payload": {},
+          "sequence": 1
+        },
+        "rules": [
+          {
+            "id": "invalid-temperature-term",
+            "version": "1",
+            "trigger": {
+              "eventType": "ex:TemperatureObserved"
+            },
+            "match": {
+              "triples": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasTemperature",
+                  "object": "?temperature"
+                }
+              ]
+            },
+            "action": {
+              "add": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:On"
+                }
+              ],
+              "remove": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:Off"
+                }
+              ]
+            },
+            "when": {
+              "lt": [
+                "?temperature",
+                18
+              ]
+            },
+            "operations": [
+              {
+                "op": "heater.set",
+                "args": {
+                  "value": "ex:On"
+                }
+              }
+            ]
+          }
+        ],
+        "initialState": [
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasTemperature",
+            "object": "ex:twenty"
+          },
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasHeater",
+            "object": "ex:Off"
+          },
+          {
+            "subject": "ex:areaA",
+            "predicate": "ex:hasPowerSource",
+            "object": "ex:gridMain"
+          },
+          {
+            "subject": "ex:gridMain",
+            "predicate": "ex:status",
+            "object": "ex:active"
+          }
+        ],
+        "initialOntology": [],
+        "allowedOperations": [
+          "heater.set"
+        ]
+      },
+      "conditions": {
+        "substrateSimulator": {
+          "mustNotBeInvoked": true
+        }
+      },
+      "output": {
+        "execution": {
+          "overallStatus": "reject",
+          "eventResults": [
+            {
+              "eventId": "evt-acceptance-001",
+              "decision": "reject",
+              "reason": "invalid_term"
+            }
+          ],
+          "stateBefore": [
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasTemperature",
+              "object": "ex:twenty"
+            },
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasHeater",
+              "object": "ex:Off"
+            },
+            {
+              "subject": "ex:areaA",
+              "predicate": "ex:hasPowerSource",
+              "object": "ex:gridMain"
+            },
+            {
+              "subject": "ex:gridMain",
+              "predicate": "ex:status",
+              "object": "ex:active"
+            }
+          ],
+          "stateAfter": [
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasTemperature",
+              "object": "ex:twenty"
+            },
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasHeater",
+              "object": "ex:Off"
+            },
+            {
+              "subject": "ex:areaA",
+              "predicate": "ex:hasPowerSource",
+              "object": "ex:gridMain"
+            },
+            {
+              "subject": "ex:gridMain",
+              "predicate": "ex:status",
+              "object": "ex:active"
+            }
+          ],
+          "appliedRules": []
+        },
+        "substrateInvocationCount": 0
+      },
+      "assertions": [
+        "reject with invalid_term",
+        "state unchanged",
+        "substrate not invoked"
+      ]
+    }
+  ],
+  "runMetadata": {
+    "generatedAt": "2026-12-04T05:34:03.164Z",
+    "nodeVersion": "v22.23.4"
+  }
+}

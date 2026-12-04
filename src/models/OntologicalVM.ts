@@ -169,19 +169,18 @@ export class OntologicalVM {
       return true; // Empty delta is always valid
     }
 
-    // Basic consistency check: ensure we aren't removing something that doesn't exist
-    // or adding something that is already there (though applyDelta handles duplicates).
-    const currentTriples = this.stateGraph.map(t => `${t.subject},${t.predicate},${t.object}`);
+    // Explicit constraint check (AC-06)
+    // Example: Ensure we don't remove a mandatory property of a core entity
+    const mandatoryPredicates = ["ex:locatedIn", "ex:hasPowerSource"];
     for (const r of delta.removals) {
-      if (!currentTriples.includes(`${r.subject},${r.predicate},${r.object}`)) {
-        // In a strict system, removing a non-existent triple might be a failure.
-        // For this PoC, we'll allow it but log it or treat as a warning.
+      if (mandatoryPredicates.includes(r.predicate)) {
+        console.warn(`Constraint Violation: Mandatory predicate ${r.predicate} cannot be removed.`);
+        return false;
       }
     }
 
     return true;
   }
-
 
   /**
    * Graph Exploration Helpers

@@ -1,0 +1,159 @@
+{
+  "formatVersion": 1,
+  "acceptanceId": "AC-04",
+  "status": "passed",
+  "cases": [
+    {
+      "scenario": "valid event type has no matching rule trigger",
+      "input": {
+        "event": {
+          "id": "evt-acceptance-004",
+          "type": "ex:UnknownEvent",
+          "coreEntity": "ex:room1",
+          "payload": {},
+          "sequence": 1
+        },
+        "rules": [
+          {
+            "id": "temperature-only-rule",
+            "version": "1",
+            "trigger": {
+              "eventType": "ex:TemperatureObserved"
+            },
+            "match": {
+              "triples": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasTemperature",
+                  "object": "\"17.999\"^^xsd:decimal"
+                }
+              ]
+            },
+            "action": {
+              "add": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:On"
+                }
+              ],
+              "remove": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:Off"
+                }
+              ]
+            },
+            "operations": [
+              {
+                "op": "heater.set",
+                "args": {
+                  "value": "ex:On"
+                }
+              }
+            ]
+          }
+        ],
+        "initialState": [
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasTemperature",
+            "object": "\"17.999\"^^xsd:decimal"
+          },
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasHeater",
+            "object": "ex:Off"
+          },
+          {
+            "subject": "ex:areaA",
+            "predicate": "ex:hasPowerSource",
+            "object": "ex:gridMain"
+          },
+          {
+            "subject": "ex:gridMain",
+            "predicate": "ex:status",
+            "object": "ex:active"
+          }
+        ],
+        "initialOntology": [],
+        "allowedOperations": [
+          "heater.set"
+        ]
+      },
+      "conditions": {
+        "substrateSimulator": {
+          "mustNotBeInvoked": true
+        }
+      },
+      "output": {
+        "execution": {
+          "overallStatus": "reject",
+          "eventResults": [
+            {
+              "eventId": "evt-acceptance-004",
+              "decision": "reject",
+              "reason": "no_matching_rule"
+            }
+          ],
+          "stateBefore": [
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasTemperature",
+              "object": "\"17.999\"^^xsd:decimal"
+            },
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasHeater",
+              "object": "ex:Off"
+            },
+            {
+              "subject": "ex:areaA",
+              "predicate": "ex:hasPowerSource",
+              "object": "ex:gridMain"
+            },
+            {
+              "subject": "ex:gridMain",
+              "predicate": "ex:status",
+              "object": "ex:active"
+            }
+          ],
+          "stateAfter": [
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasTemperature",
+              "object": "\"17.999\"^^xsd:decimal"
+            },
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasHeater",
+              "object": "ex:Off"
+            },
+            {
+              "subject": "ex:areaA",
+              "predicate": "ex:hasPowerSource",
+              "object": "ex:gridMain"
+            },
+            {
+              "subject": "ex:gridMain",
+              "predicate": "ex:status",
+              "object": "ex:active"
+            }
+          ],
+          "appliedRules": []
+        },
+        "substrateInvocationCount": 0
+      },
+      "assertions": [
+        "reject with no_matching_rule",
+        "state unchanged",
+        "event result retained"
+      ]
+    }
+  ],
+  "runMetadata": {
+    "generatedAt": "2026-12-04T05:34:03.164Z",
+    "nodeVersion": "v22.23.4"
+  }
+}

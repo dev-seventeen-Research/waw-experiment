@@ -5,7 +5,8 @@
   "main": "index.ts",
   "scripts": {
     "start": "ts-node index.ts",
-    "build": "tsc"
+    "build": "tsc",
+    "test": "ts-node src/test_integration.ts"
   },
   "devDependencies": {
     "typescript": "^5.0.0",

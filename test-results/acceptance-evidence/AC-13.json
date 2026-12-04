@@ -1,0 +1,186 @@
+{
+  "formatVersion": 1,
+  "acceptanceId": "AC-13",
+  "status": "passed",
+  "cases": [
+    {
+      "scenario": "operation absent from profile; executable-code rule validation is not exercised",
+      "input": {
+        "event": {
+          "id": "evt-acceptance-001",
+          "type": "ex:TemperatureObserved",
+          "coreEntity": "ex:room1",
+          "payload": {},
+          "sequence": 1
+        },
+        "rules": [
+          {
+            "id": "unsupported-op-rule",
+            "version": "1",
+            "trigger": {
+              "eventType": "ex:TemperatureObserved"
+            },
+            "match": {
+              "triples": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasTemperature",
+                  "object": "\"17.999\"^^xsd:decimal"
+                }
+              ]
+            },
+            "action": {
+              "add": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:On"
+                }
+              ],
+              "remove": [
+                {
+                  "subject": "ex:room1",
+                  "predicate": "ex:hasHeater",
+                  "object": "ex:Off"
+                }
+              ]
+            },
+            "operations": [
+              {
+                "op": "heater.set",
+                "args": {
+                  "value": "ex:On"
+                }
+              }
+            ]
+          }
+        ],
+        "initialState": [
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasTemperature",
+            "object": "\"17.999\"^^xsd:decimal"
+          },
+          {
+            "subject": "ex:room1",
+            "predicate": "ex:hasHeater",
+            "object": "ex:Off"
+          },
+          {
+            "subject": "ex:areaA",
+            "predicate": "ex:hasPowerSource",
+            "object": "ex:gridMain"
+          },
+          {
+            "subject": "ex:gridMain",
+            "predicate": "ex:status",
+            "object": "ex:active"
+          }
+        ],
+        "initialOntology": [],
+        "allowedOperations": []
+      },
+      "conditions": {
+        "activeAllowedOperations": [],
+        "substrateSimulator": {
+          "mustNotBeInvoked": true
+        },
+        "executableCodeValidation": "not tested by current AC-13 test"
+      },
+      "output": {
+        "execution": {
+          "overallStatus": "reject",
+          "eventResults": [
+            {
+              "eventId": "evt-acceptance-001",
+              "decision": "reject",
+              "reason": "Operation heater.set is not allowed by the base profile.",
+              "delta": {
+                "additions": [
+                  {
+                    "subject": "ex:room1",
+                    "predicate": "ex:hasHeater",
+                    "object": "ex:On"
+                  }
+                ],
+                "removals": [
+                  {
+                    "subject": "ex:room1",
+                    "predicate": "ex:hasHeater",
+                    "object": "ex:Off"
+                  }
+                ]
+              }
+            }
+          ],
+          "stateBefore": [
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasTemperature",
+              "object": "\"17.999\"^^xsd:decimal"
+            },
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasHeater",
+              "object": "ex:Off"
+            },
+            {
+              "subject": "ex:areaA",
+              "predicate": "ex:hasPowerSource",
+              "object": "ex:gridMain"
+            },
+            {
+              "subject": "ex:gridMain",
+              "predicate": "ex:status",
+              "object": "ex:active"
+            }
+          ],
+          "stateAfter": [
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasTemperature",
+              "object": "\"17.999\"^^xsd:decimal"
+            },
+            {
+              "subject": "ex:room1",
+              "predicate": "ex:hasHeater",
+              "object": "ex:Off"
+            },
+            {
+              "subject": "ex:areaA",
+              "predicate": "ex:hasPowerSource",
+              "object": "ex:gridMain"
+            },
+            {
+              "subject": "ex:gridMain",
+              "predicate": "ex:status",
+              "object": "ex:active"
+            }
+          ],
+          "appliedRules": []
+        },
+        "stateBefore": [
+          "ex:areaA ex:hasPowerSource ex:gridMain",
+          "ex:gridMain ex:status ex:active",
+          "ex:room1 ex:hasHeater ex:Off",
+          "ex:room1 ex:hasTemperature \"17.999\"^^xsd:decimal"
+        ],
+        "stateAfter": [
+          "ex:areaA ex:hasPowerSource ex:gridMain",
+          "ex:gridMain ex:status ex:active",
+          "ex:room1 ex:hasHeater ex:Off",
+          "ex:room1 ex:hasTemperature \"17.999\"^^xsd:decimal"
+        ],
+        "substrateInvocationCount": 0
+      },
+      "assertions": [
+        "unsupported operation rejected",
+        "state unchanged"
+      ]
+    }
+  ],
+  "runMetadata": {
+    "generatedAt": "2026-12-04T05:34:03.168Z",
+    "nodeVersion": "v22.23.4"
+  }
+}
