@@ -1,16 +1,17 @@
 # waw-experiment
 An experimental PoC for an Event-Driven Ontological Computation VM.
 
+This project is inspired by two research papers, which are listed in the `References` section at the end of this document.
+
 This VM is tentatively named **wāw** (the Phoenician letter wāw, which corresponds to the letter υ in Greek, the first letter of υπαρξη).
 
 ## Overview
-This project provides an experimental PoC for event-driven ontology computation. It provides a reference implementation where a limited world (described in RDF/OWL 2) is subjected to events, and transitions are executed and verified.
+This project provides an experimental PoC for event-driven ontology computation, integrating the ontological description methods from **The Event-Mediated Ontological Description of the World** with the computation framework of **Event-Driven Ontological Computation**.
 
 For detailed requirements, design principles, and the processing contract, please refer to the specification:
 [spec-waw-experiment.md](./spec-waw-experiment.md)
 
 ## Quick Start
-
 This project is set up with Docker and TypeScript. Follow these steps to get started.
 
 ### 1. Prerequisites
@@ -43,3 +44,7 @@ The current implementation focuses on the core logic of the Ontological VM and M
 - `src/`: Source code (Models, Types, Utils)
 - `data/`: Sample data (Initial state, Rules)
 - `spec-waw-experiment.md`: Requirements and specifications
+
+## References
+- [The Event-Mediated Ontological Description of the World](https://the-event-mediated-ontological-description-of-the-world.dev-seventeen.workers.dev/)
+- [Event-Driven Ontological Computation](https://event-driven-ontological-computation.dev-seventeen.workers.dev/)
