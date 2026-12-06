@@ -6,7 +6,7 @@ This project is inspired by two research papers, which are listed in the `Refere
 This VM is tentatively named **wāw** (the Phoenician letter wāw, which corresponds to the letter υ in Greek, the first letter of υπαρξη).
 
 ## Overview
-This project provides an experimental PoC for event-driven ontology computation, integrating the ontological description methods from **The Event-Mediated Ontological Description of the World** with the computation framework of **Event-Driven Ontological Computation**.
+This project provides an experimental PoC for event-driven ontology computation, integrating the ontological description methods from **"The Event-Mediated Ontological Description of the World"** with the computation framework of **"Event-Driven Ontological Computation"**.
 
 For detailed requirements, design principles, and the processing contract, please refer to the specification:
 [spec-waw-experiment.md](./spec-waw-experiment.md)
